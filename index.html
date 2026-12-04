@@ -9,55 +9,70 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Idée : bandeau bleu roi, fond blanc, accent bleu, grandes dates. Bloc de contenu en colonnes sobres. */
+/* Idée : bandeau bleu roi, fond blanc, accent bleu. Page fluide : barre de progression, sections animées, métiers/quiz/programme interactifs. */
 :root{
   --ink:#0b1f4d; --bg:#ffffff; --card:#f3f7ff; --teal:#1d4ed8; --orange:#2563eb; --mute:#51607f; --line:#d9e3f7;
-  --hero:#1546c8; --on-hero:#ffffff;
+  --hero:#1546c8; --on-hero:#ffffff; --soft:#bcd2ff;
   --f-display:'Bricolage Grotesque','Arial Narrow',sans-serif; --f-body:'DM Sans',system-ui,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-body)}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.08;margin:0}
 a{color:inherit}
+button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:20;background:var(--hero);color:var(--on-hero);border-bottom:1px solid #ffffff1a}
+.nav{position:sticky;top:0;z-index:30;background:var(--hero);color:var(--on-hero);border-bottom:1px solid #ffffff1a}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
 .brand{font:800 18px var(--f-display);text-decoration:none;white-space:nowrap}
-.brand b{color:#bcd2ff}
-.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.links a{padding:8px 12px;border-radius:8px;text-decoration:none;font-size:15px;white-space:nowrap;opacity:.85}
+.brand b{color:var(--soft)}
+.links{display:flex;gap:2px}
+.links a{padding:8px 11px;border-radius:8px;text-decoration:none;font-size:15px;white-space:nowrap;opacity:.8;transition:background .2s,opacity .2s}
 .links a:hover{background:#ffffff14;opacity:1}
-.btn{display:inline-block;background:var(--orange);color:#fff;font:700 16px var(--f-body);padding:13px 22px;border-radius:10px;border:0;text-decoration:none;cursor:pointer;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
+.links a.on{background:#ffffff26;opacity:1}
+.btn{display:inline-block;background:var(--orange);color:#fff;font:700 16px var(--f-body);padding:13px 22px;border-radius:10px;border:0;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #1d4ed833}
 .btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
 .nav .btn,.hero .btn:not(.ghost){background:#fff;color:#1546c8}
 .nav .btn{padding:9px 16px;font-size:15px}
-@media (max-width:760px){.links{display:none}}
+.burger{display:none;background:#ffffff1f;border:0;border-radius:8px;width:42px;height:42px;cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:#fff;margin:4px auto;border-radius:2px}
+.nav .right{display:flex;gap:10px;align-items:center}
+@media (max-width:980px){
+  .burger{display:block}
+  .links{display:none;position:absolute;top:60px;left:0;right:0;background:var(--hero);flex-direction:column;padding:10px 20px 18px;border-bottom:1px solid #ffffff26}
+  .links.open{display:flex}
+  .links a{padding:12px 10px;font-size:17px}
+}
 </style>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#accueil">Journée des <b>métiers</b></a>
-    <nav class="links" aria-label="Navigation principale">
-      <a href="#metiers">Les métiers</a><a href="#acteurs">Acteurs et structures</a><a href="#programme">Programme</a><a href="#intervenants">Intervenants</a><a href="#infos">Infos pratiques</a><a href="#faq">FAQ</a><a href="#apropos">À propos</a>
+    <nav class="links" id="links" aria-label="Navigation principale">
+      <a href="#metiers">Les métiers</a><a href="#quiz">Quiz</a><a href="#acteurs">Structures</a><a href="#programme">Programme</a><a href="#intervenants">Intervenants</a><a href="#infos">Infos</a><a href="#faq">FAQ</a>
     </nav>
-    <a class="btn" href="#inscription">S'inscrire</a>
+    <div class="right"><a class="btn" href="#inscription">S'inscrire</a><button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
   </div>
+  <div class="progress" id="progress"></div>
 </header>
 
 <style>
 .hero{background:var(--hero);color:var(--on-hero);position:relative;overflow:hidden;padding:72px 0 80px}
 .hero svg{position:absolute;right:-120px;top:-40px;width:760px;max-width:none;opacity:.5;pointer-events:none}
+.hero svg .rot{transform-origin:380px 380px;animation:spin 60s linear infinite}
+.hero svg .rot2{transform-origin:380px 380px;animation:spin 90s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
 .hero .wrap{position:relative}
-.kicker{font:700 14px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#bcd2ff}
+.kicker{font:700 14px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 .hero h1{font-size:clamp(44px,8vw,96px);font-weight:800;margin:14px 0 18px;max-width:11ch}
 .hero p.lead{font-size:clamp(18px,2.2vw,22px);max-width:34em;margin:0 0 28px;opacity:.92}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -65,18 +80,21 @@ a{color:inherit}
 .facts div{background:var(--hero);padding:20px 22px}
 .facts small{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
 .facts strong{display:block;font:700 26px var(--f-display);margin-top:4px;font-variant-numeric:tabular-nums}
-.facts .count strong{color:#bcd2ff}
+.facts .count strong{color:var(--soft)}
+.hero h1,.hero .lead,.hero .cta,.hero .kicker{animation:rise .8s both}
+.hero .lead{animation-delay:.1s}.hero .cta{animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 </style>
 <section class="hero" id="accueil">
   <svg viewBox="0 0 760 760" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2" aria-hidden="true">
-    <circle cx="380" cy="380" r="120"/><circle cx="380" cy="380" r="200" stroke-dasharray="4 10"/><circle cx="380" cy="380" r="280"/><circle cx="380" cy="380" r="360" stroke-dasharray="2 14"/>
-    <path d="M60 520 C 200 300, 360 640, 700 240" stroke="#9ec1ff" stroke-width="4"/>
+    <circle cx="380" cy="380" r="120"/><circle class="rot" cx="380" cy="380" r="200" stroke-dasharray="4 10"/><circle cx="380" cy="380" r="280"/><circle class="rot2" cx="380" cy="380" r="360" stroke-dasharray="2 14"/>
+    <path d="M60 520 C 200 300, 360 640, 700 240" stroke="#9ec1ff" stroke-opacity="1" stroke-width="4"/>
   </svg>
   <div class="wrap">
     <div class="kicker">Master PESAP · Université de Montpellier</div>
     <h1>Et si votre avenir commençait par une rencontre ?</h1>
     <p class="lead">Une journée gratuite pour découvrir les métiers de la prévention, de la santé et de l'activité physique adaptée, échanger avec des professionnels et essayer des activités pratiques.</p>
-    <div class="cta"><a class="btn" href="#inscription">Je m'inscris</a><a class="btn ghost" href="#programme">Voir le programme</a></div>
+    <div class="cta"><a class="btn" href="#inscription">Je m'inscris</a><a class="btn ghost" href="#quiz">Faire le quiz</a></div>
     <div class="facts">
       <div><small>Date</small><strong>20 avril 2027</strong></div>
       <div><small>Horaires</small><strong>9 h – 16 h</strong></div>
@@ -93,67 +111,129 @@ section.s{padding:84px 0}
 .head p{color:var(--mute);margin:14px 0 0}
 .tag{font:700 13px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:10px}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #1d4ed21f}
 .card h3{font-size:22px;margin-bottom:8px}
 .card p{margin:0;color:var(--mute);font-size:16px}
 .card .ic{width:44px;height:44px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font:800 20px var(--f-display);margin-bottom:16px}
-.note{font-size:14px;color:var(--mute);margin-top:18px}
+/* apparition douce au défilement : visible par défaut, animé là où le navigateur sait le faire */
+@supports (animation-timeline:view()){
+  .reveal{animation:fadeup linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+  @keyframes fadeup{from{opacity:.15;transform:translateY(32px)}to{opacity:1;transform:none}}
+}
+</style>
+
+<style>
+.explore{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start}
+@media (max-width:860px){.explore{grid-template-columns:1fr}}
+.tabs{display:grid;gap:10px}
+.tab{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;transition:all .2s;display:flex;gap:14px;align-items:center}
+.tab b{font:700 18px var(--f-display);display:block}
+.tab small{color:var(--mute);font-size:14px}
+.tab .n{flex:none;width:38px;height:38px;border-radius:10px;background:var(--card);display:grid;place-items:center;font:800 17px var(--f-display);color:var(--teal);transition:all .2s}
+.tab:hover{border-color:var(--teal)}
+.tab[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal);transform:translateX(6px)}
+.tab[aria-selected="true"] small{color:#dbe6ff}
+.tab[aria-selected="true"] .n{background:#fff}
+@media (max-width:860px){.tab[aria-selected="true"]{transform:none}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px;min-height:360px;animation:swap .35s both}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel h3{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+.panel>p{color:var(--mute);margin:0 0 22px;max-width:40em}
+.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.cols div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.cols h4{margin:0 0 8px;font:700 13px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.cols ul{margin:0;padding-left:18px;color:var(--mute);font-size:15.5px}
+.cols li{margin:3px 0}
+.hint{font-size:14px;color:var(--mute);margin-top:16px}
 </style>
 <section class="s" id="metiers">
   <div class="wrap">
-    <div class="head"><span class="tag">Les métiers</span><h2>Quatre univers à explorer</h2><p>Chaque professionnel présente son quotidien, son parcours et la formation qui y mène. Exemples de domaines présentés, liste définitive à confirmer.</p></div>
-    <div class="grid">
-      <article class="card"><div class="ic">1</div><h3>Activité physique adaptée</h3><p>Concevoir et animer des séances pour des publics atteints de maladies chroniques, en situation de handicap ou vieillissants.</p></article>
-      <article class="card"><div class="ic">2</div><h3>Prévention et promotion de la santé</h3><p>Sensibiliser, coordonner des programmes et accompagner les changements de comportement.</p></article>
-      <article class="card"><div class="ic">3</div><h3>Soin et rééducation</h3><p>Travailler avec les équipes médicales et paramédicales pour le retour à l'autonomie des patients.</p></article>
-      <article class="card"><div class="ic">4</div><h3>Médico-social et sport santé</h3><p>Intervenir en établissements, associations et collectivités pour rendre le mouvement accessible à tous.</p></article>
+    <div class="head reveal"><span class="tag">Les métiers</span><h2>Quatre univers à explorer</h2><p>Clique sur un univers pour voir à quoi ressemble le métier, avec qui on travaille et comment y arriver.</p></div>
+    <div class="explore reveal">
+      <div class="tabs" role="tablist" aria-label="Univers métiers" id="tabs"></div>
+      <div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
     </div>
+    <p class="hint">Contenus donnés à titre d'exemple, la liste définitive des professionnels présents sera publiée prochainement.</p>
   </div>
 </section>
 
 <style>
-.acteurs{background:var(--card);border-block:1px solid var(--line)}
+.quiz{background:var(--card);border-block:1px solid var(--line)}
+.qbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;max-width:760px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;font-weight:700;color:var(--teal)}
+.bar{flex:1;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .4s}
+.qbox h3{font-size:clamp(22px,3vw,30px);margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--card);border:2px solid transparent;border-radius:12px;padding:14px 18px;cursor:pointer;transition:all .15s;font-weight:500}
+.opt:hover{border-color:var(--teal);transform:translateX(4px)}
+.res{animation:swap .4s both}
+.res h3{margin:6px 0 10px}
+.res p{color:var(--mute);margin:0 0 18px}
+.res .row2{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<section class="s quiz" id="quiz">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Quiz</span><h2>Quel univers te correspond ?</h2><p>Trois questions, une minute. Le résultat est une piste pour choisir les stands à visiter, pas un verdict.</p></div>
+    <div class="qbox reveal" id="qbox" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.acteurs{background:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips span{border:1px solid var(--line);background:var(--bg);padding:10px 16px;border-radius:999px;font-weight:500}
+.chips span{border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:999px;font-weight:500;transition:all .2s}
+.chips span:hover{background:var(--teal);color:#fff;border-color:var(--teal);transform:translateY(-2px)}
 </style>
 <section class="s acteurs" id="acteurs">
   <div class="wrap">
-    <div class="head"><span class="tag">Acteurs et structures</span><h2>Ceux qui font vivre ces métiers</h2><p>Hôpitaux, associations, collectivités et structures de santé présentent leurs équipes et leurs offres de stage. Liste en cours de validation.</p></div>
-    <div class="chips"><span>Centres hospitaliers</span><span>Associations sport santé</span><span>Collectivités</span><span>Établissements médico-sociaux</span><span>Réseaux de prévention</span><span>UFR STAPS</span></div>
+    <div class="head reveal"><span class="tag">Acteurs et structures</span><h2>Ceux qui font vivre ces métiers</h2><p>Hôpitaux, associations, collectivités et structures de santé présentent leurs équipes et leurs offres de stage. Liste en cours de validation.</p></div>
+    <div class="chips reveal"><span>Centres hospitaliers</span><span>Associations sport santé</span><span>Collectivités</span><span>Établissements médico-sociaux</span><span>Réseaux de prévention</span><span>UFR STAPS</span></div>
   </div>
 </section>
 
 <style>
-.tl{display:grid;gap:0;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
-.row time{font:800 26px var(--f-display);color:var(--teal);font-variant-numeric:tabular-nums}
-.row h3{font-size:24px;margin-bottom:6px}
-.row p{margin:0;color:var(--mute)}
-.row .phase{font:700 13px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
-@media (max-width:620px){.row{grid-template-columns:1fr;gap:6px}}
+.prog{background:var(--card);border-block:1px solid var(--line)}
+.moments{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mom{background:#fff;border:2px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:all .2s}
+.mom time{font:800 26px var(--f-display);color:var(--teal);font-variant-numeric:tabular-nums}
+.mom .phase{font:700 13px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.mom h3{font-size:26px}
+.mom p{margin:0;color:var(--mute);font-size:16px;flex:1}
+.mom button{cursor:pointer;border:2px solid var(--teal);background:transparent;color:var(--teal);border-radius:10px;padding:10px 14px;font-weight:700;transition:all .2s}
+.mom button:hover{background:var(--card)}
+.mom.on{border-color:var(--teal);background:#fff;box-shadow:0 12px 28px #1d4ed01f}
+.mom.on button{background:var(--teal);color:#fff}
+.mine{margin-top:26px;background:var(--hero);color:#fff;border-radius:18px;padding:24px 26px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mine strong{font:800 22px var(--f-display);display:block}
+.mine span{opacity:.85}
+.mine .btn{background:#fff;color:#1546c8}
+.mine .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
 </style>
-<section class="s" id="programme">
+<section class="s prog" id="programme">
   <div class="wrap">
-    <div class="head"><span class="tag">Programme</span><h2>Rencontrer, échanger, expérimenter</h2><p>Venez à l'heure qui vous arrange, tout au long de la journée. Horaires indicatifs, à valider.</p></div>
-    <div class="tl">
-      <div class="row"><time>9 h – 12 h</time><div><span class="phase">Le matin</span><h3>Rencontrer</h3><p>Stands et échanges avec les professionnels : métiers, missions, parcours et débouchés.</p></div></div>
-      <div class="row"><time>12 h – 14 h</time><div><span class="phase">Le midi</span><h3>Échanger</h3><p>Pause conviviale et discussions informelles avec les intervenants et les étudiants du master.</p></div></div>
-      <div class="row"><time>14 h – 16 h</time><div><span class="phase">L'après-midi</span><h3>Expérimenter</h3><p>Ateliers pratiques animés par des enseignants de l'UFR STAPS.</p></div></div>
+    <div class="head reveal"><span class="tag">Programme</span><h2>Compose ta journée</h2><p>Viens quand tu veux entre 9 h et 16 h. Choisis les moments qui t'intéressent et ajoute-les à ton agenda. Horaires indicatifs, à valider.</p></div>
+    <div class="moments reveal" id="moments">
+      <div class="mom" data-id="m"><span class="phase">Le matin</span><time>9 h – 12 h</time><h3>Rencontrer</h3><p>Stands et échanges avec les professionnels : métiers, missions, parcours et débouchés.</p><button type="button" aria-pressed="false">Ajouter à ma journée</button></div>
+      <div class="mom" data-id="e"><span class="phase">Le midi</span><time>12 h – 14 h</time><h3>Échanger</h3><p>Pause conviviale et discussions informelles avec les intervenants et les étudiants du master.</p><button type="button" aria-pressed="false">Ajouter à ma journée</button></div>
+      <div class="mom" data-id="x"><span class="phase">L'après-midi</span><time>14 h – 16 h</time><h3>Expérimenter</h3><p>Ateliers pratiques animés par des enseignants de l'UFR STAPS.</p><button type="button" aria-pressed="false">Ajouter à ma journée</button></div>
     </div>
+    <div class="mine reveal"><div><strong id="mineT">Ma journée : aucun moment choisi</strong><span id="mineS">Sélectionne un ou plusieurs moments ci-dessus.</span></div><button class="btn" id="ics" type="button" disabled>Ajouter à mon agenda</button></div>
   </div>
 </section>
 
 <style>
 .why{background:var(--teal);color:#fff}
-.why .head p{color:#ffffffcc}.why .tag{color:#bcd2ff}
+.why .head p{color:#ffffffcc}.why .tag{color:var(--soft)}
 .why .card{background:#ffffff14;border-color:#ffffff30}
 .why .card p{color:#ffffffd9}
 .why .card .ic{background:#fff;color:#1d4ed8}
 </style>
 <section class="s why">
   <div class="wrap">
-    <div class="head"><span class="tag">Pourquoi participer</span><h2>Trois bonnes raisons de venir</h2></div>
-    <div class="grid">
+    <div class="head reveal"><span class="tag">Pourquoi participer</span><h2>Trois bonnes raisons de venir</h2></div>
+    <div class="grid reveal">
       <article class="card"><div class="ic">A</div><h3>Voir le métier de près</h3><p>Posez vos questions à celles et ceux qui l'exercent chaque jour.</p></article>
       <article class="card"><div class="ic">B</div><h3>Construire son parcours</h3><p>Repérez les formations, les stages et les passerelles pour votre projet.</p></article>
       <article class="card"><div class="ic">C</div><h3>Essayer pour de vrai</h3><p>Testez des activités et des outils utilisés sur le terrain.</p></article>
@@ -163,14 +243,15 @@ section.s{padding:84px 0}
 
 <style>
 .people{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.person{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:left}
-.av{width:64px;height:64px;border-radius:50%;background:var(--line);display:grid;place-items:center;font:800 22px var(--f-display);color:var(--teal);margin-bottom:14px}
+.person{background:#fff;border:1px dashed #9db6ea;border-radius:16px;padding:22px;transition:all .2s}
+.person:hover{border-style:solid;transform:translateY(-4px)}
+.av{width:64px;height:64px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 22px var(--f-display);color:var(--teal);margin-bottom:14px}
 .person h3{font-size:19px}.person p{margin:4px 0 0;color:var(--mute);font-size:15px}
 </style>
 <section class="s" id="intervenants">
   <div class="wrap">
-    <div class="head"><span class="tag">Intervenants</span><h2>Les professionnels présents</h2><p>Les noms seront publiés dès confirmation. Emplacements réservés ci-dessous.</p></div>
-    <div class="people">
+    <div class="head reveal"><span class="tag">Intervenants</span><h2>Les professionnels présents</h2><p>Les noms seront publiés dès confirmation. Emplacements réservés ci-dessous.</p></div>
+    <div class="people reveal">
       <div class="person"><div class="av">?</div><h3>Intervenant à confirmer</h3><p>Enseignant en activité physique adaptée</p></div>
       <div class="person"><div class="av">?</div><h3>Intervenant à confirmer</h3><p>Chargé de prévention santé</p></div>
       <div class="person"><div class="av">?</div><h3>Intervenant à confirmer</h3><p>Professionnel de la rééducation</p></div>
@@ -194,7 +275,7 @@ section.s{padding:84px 0}
 </style>
 <section class="s infos" id="infos">
   <div class="wrap two">
-    <div>
+    <div class="reveal">
       <div class="head" style="margin-bottom:20px"><span class="tag">Infos pratiques</span><h2>Tout ce qu'il faut savoir</h2></div>
       <dl class="dl" style="margin:0">
         <div><dt>Date</dt><dd>Mardi 20 avril 2027</dd></div>
@@ -205,8 +286,8 @@ section.s{padding:84px 0}
         <div><dt>Inscription</dt><dd>En ligne, ci-dessous</dd></div>
       </dl>
     </div>
-    <div class="map">
-      <svg viewBox="0 0 400 240" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.5" aria-hidden="true"><path d="M0 60H400M0 130H400M0 190H400M80 0V240M190 0V240M300 0V240"/><path d="M20 220C120 150 220 170 380 40" stroke="#9ec1ff" stroke-width="3"/></svg>
+    <div class="map reveal">
+      <svg viewBox="0 0 400 240" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.5" aria-hidden="true"><path d="M0 60H400M0 130H400M0 190H400M80 0V240M190 0V240M300 0V240"/><path d="M20 220C120 150 220 170 380 40" stroke="#9ec1ff" stroke-opacity="1" stroke-width="3"/></svg>
       <strong>Promenade du Peyrou</strong>
       <span>Montpellier</span>
       <a href="https://www.google.com/maps/search/?api=1&query=Promenade+du+Peyrou+Montpellier" target="_blank" rel="noopener">Ouvrir dans le plan</a>
@@ -215,20 +296,22 @@ section.s{padding:84px 0}
 </section>
 
 <style>
-.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;max-width:640px}
+.form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;max-width:640px;box-shadow:0 20px 40px #1d4ed012}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:560px){.f2{grid-template-columns:1fr}}
 label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
-input,select{width:100%;font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input,select{width:100%;font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px #1d4ed82e}
+input.bad{border-color:#d33}
 .fld{margin-bottom:14px}
-#recap{display:none;margin-top:20px;padding:18px;border-radius:12px;background:var(--bg);border:1px solid var(--teal)}
+#recap{display:none;margin-top:20px;padding:18px;border-radius:12px;background:var(--card);border:1px solid var(--teal);animation:swap .4s both}
 #recap h3{font-size:20px;margin-bottom:6px}
 #recap p{margin:4px 0;color:var(--mute);font-size:15px}
 </style>
 <section class="s" id="inscription">
   <div class="wrap">
-    <div class="head"><span class="tag">Inscription</span><h2>Réservez votre place</h2><p>L'entrée est gratuite. Indiquez vos coordonnées pour recevoir le programme final.</p></div>
-    <form class="form" id="form" novalidate>
+    <div class="head reveal"><span class="tag">Inscription</span><h2>Réservez votre place</h2><p>L'entrée est gratuite. Indiquez vos coordonnées pour recevoir le programme final.</p></div>
+    <form class="form reveal" id="form" novalidate>
       <div class="f2">
         <div class="fld"><label for="nom">Nom</label><input id="nom" required autocomplete="family-name"></div>
         <div class="fld"><label for="prenom">Prénom</label><input id="prenom" required autocomplete="given-name"></div>
@@ -246,20 +329,25 @@ input,select{width:100%;font:inherit;padding:12px 14px;border-radius:10px;border
 
 <style>
 .faq{background:var(--card);border-block:1px solid var(--line)}
+.search{width:100%;max-width:760px;margin-bottom:18px;background:#fff}
 details{border-bottom:1px solid var(--line);padding:18px 0;max-width:760px}
 summary{cursor:pointer;font:700 20px var(--f-display);list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--orange);font-size:26px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{margin:12px 0 0;color:var(--mute)}
+summary::after{content:"+";color:var(--orange);font-size:26px;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;color:var(--mute);animation:swap .3s both}
+#none{display:none;color:var(--mute);max-width:760px}
 </style>
 <section class="s faq" id="faq">
   <div class="wrap">
-    <div class="head"><span class="tag">FAQ</span><h2>Questions fréquentes</h2></div>
+    <div class="head reveal"><span class="tag">FAQ</span><h2>Questions fréquentes</h2></div>
+    <label for="q" style="position:absolute;left:-9999px">Rechercher dans la FAQ</label>
+    <input class="search" id="q" type="search" placeholder="Rechercher une question…">
     <details open><summary>L'événement est-il vraiment gratuit ?</summary><p>Oui. L'entrée, les rencontres et les ateliers sont gratuits.</p></details>
     <details><summary>Faut-il rester toute la journée ?</summary><p>Non. Venez quand vous voulez entre 9 h et 16 h, pour une heure ou pour la journée.</p></details>
     <details><summary>L'inscription est-elle obligatoire ?</summary><p>Elle est recommandée pour recevoir le programme final et nous aider à préparer l'accueil.</p></details>
     <details><summary>À qui s'adresse la journée ?</summary><p>Aux lycéens, étudiants, personnes en reconversion et à toute personne curieuse des métiers de la santé et du mouvement.</p></details>
     <details><summary>Où se trouve le Peyrou ?</summary><p>La Promenade du Peyrou se situe dans le centre historique de Montpellier. Un plan est disponible dans la section Infos pratiques.</p></details>
+    <p id="none">Aucune question ne correspond à cette recherche.</p>
   </div>
 </section>
 
@@ -267,16 +355,21 @@ details p{margin:12px 0 0;color:var(--mute)}
 .about{max-width:760px}
 .about p{color:var(--mute)}
 .logos{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.logos{align-items:center}
+.logos img{height:84px;width:auto;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;transition:transform .2s}
+.logos img:hover{transform:translateY(-3px)}
 .logos span{border:1px solid var(--line);padding:12px 18px;border-radius:10px;font:700 15px var(--f-display);background:var(--card)}
 footer{background:var(--hero);color:var(--on-hero);padding:36px 0;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{opacity:.8;text-decoration:none;margin-right:14px}
+footer a{opacity:.85;text-decoration:none;margin-right:14px}
+.top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 20px #1d4ed84d;opacity:0;pointer-events:none;transform:translateY(10px);transition:all .25s;z-index:25}
+.top.show{opacity:1;pointer-events:auto;transform:none}
 </style>
 <section class="s" id="apropos">
-  <div class="wrap about">
+  <div class="wrap about reveal">
     <div class="head" style="margin-bottom:16px"><span class="tag">À propos</span><h2>Une journée portée par le Master PESAP</h2></div>
     <p>Le Master PESAP forme des professionnels de la prévention, de la santé et de l'activité physique adaptée. Cette journée est organisée avec l'UFR STAPS de l'Université de Montpellier pour faire connaître ces métiers et leurs parcours.</p>
-    <div class="logos"><span>Université de Montpellier</span><span>UFR STAPS Montpellier</span><span>Master PESAP</span></div>
+    <div class="logos"><img src="https://gratuit3261.wordpress.com/wp-content/uploads/2026/11/img_0270.jpeg?w=600&allow_lossy=1" alt="Université de Montpellier" loading="lazy" onerror="this.outerHTML='<span>Université de Montpellier</span>'"><img src="https://gratuit3261.wordpress.com/wp-content/uploads/2026/11/img_0271.jpeg?w=600&allow_lossy=1" alt="UFR STAPS Montpellier" loading="lazy" onerror="this.outerHTML='<span>UFR STAPS Montpellier</span>'"><img src="https://gratuit3261.wordpress.com/wp-content/uploads/2026/11/img_0272.jpeg?w=600&allow_lossy=1" alt="PESAP — Santé le mouvement" loading="lazy" onerror="this.outerHTML='<span>PESAP — Santé le mouvement</span>'"></div>
   </div>
 </section>
 <footer>
@@ -285,18 +378,125 @@ footer a{opacity:.8;text-decoration:none;margin-right:14px}
     <div><a href="#metiers">Les métiers</a><a href="#programme">Programme</a><a href="#infos">Infos pratiques</a><a href="#inscription">Inscription</a></div>
   </div>
 </footer>
+<button class="top" id="top" type="button" aria-label="Revenir en haut">↑</button>
 
 <script>
 (function(){
-  var d=new Date('2027-04-20T09:00:00+02:00'), el=document.getElementById('jours');
-  var n=Math.ceil((d-new Date())/86400000); if(n>0) el.textContent=n; else el.parentNode.textContent='Aujourd’hui';
-  var f=document.getElementById('form'), r=document.getElementById('recap');
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  /* Compte à rebours */
+  var el=$('#jours'), n=Math.ceil((new Date('2027-04-20T09:00:00+02:00')-new Date())/86400000);
+  if(n>0) el.textContent=n; else el.parentNode.textContent='Aujourd’hui';
+
+  /* Barre de progression, lien actif, bouton retour */
+  var prog=$('#progress'), top=$('#top'), links=$$('.links a'), secs=links.map(function(a){return $(a.getAttribute('href'))});
+  function onScroll(){
+    var h=document.documentElement, p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    prog.style.transform='scaleX('+Math.min(1,p)+')';
+    top.classList.toggle('show',h.scrollTop>700);
+    var cur=-1; secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<140)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  top.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+
+  /* Menu mobile */
+  var b=$('#burger'), l=$('#links');
+  b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  links.forEach(function(a){a.addEventListener('click',function(){l.classList.remove('open');b.setAttribute('aria-expanded','false')})});
+
+  /* Explorateur de métiers */
+  var M=[
+    {k:'apa',t:'Activité physique adaptée',s:'Faire bouger chacun, à son rythme',d:'L’enseignant en activité physique adaptée conçoit et anime des séances pour des personnes malades, en situation de handicap ou vieillissantes, afin d’améliorer leur santé et leur autonomie.',a:['Évaluer les capacités de la personne','Construire un programme de séances','Animer en groupe ou en individuel','Suivre les progrès et adapter'],b:['Patients atteints de maladies chroniques','Personnes âgées','Personnes en situation de handicap'],c:['Hôpitaux et cliniques','Associations sport santé','Maisons de santé']},
+    {k:'prev',t:'Prévention et promotion de la santé',s:'Agir avant que la maladie n’arrive',d:'Le chargé de prévention imagine, coordonne et évalue des actions qui aident le public à adopter des habitudes favorables à la santé.',a:['Analyser les besoins d’un territoire','Monter des projets avec des partenaires','Animer des ateliers de sensibilisation','Évaluer l’impact des actions'],b:['Habitants et scolaires','Salariés d’entreprise','Élus et institutions'],c:['Collectivités','Réseaux de santé','Associations']},
+    {k:'soin',t:'Soin et rééducation',s:'Accompagner le retour à l’autonomie',d:'Aux côtés des équipes médicales, ces professionnels aident les patients à retrouver leurs capacités après une maladie, un accident ou une opération.',a:['Participer au projet de soins','Proposer des exercices adaptés','Travailler avec médecins et kinés','Informer et rassurer le patient'],b:['Patients en convalescence','Familles et proches','Équipes soignantes'],c:['Centres de rééducation','Hôpitaux','Cabinets et réseaux']},
+    {k:'medsoc',t:'Médico-social et sport santé',s:'Rendre le mouvement accessible à tous',d:'Dans les établissements et les associations, on organise des activités qui favorisent le bien-être, le lien social et l’inclusion.',a:['Coordonner des activités régulières','Former et encadrer des équipes','Chercher des financements','Faire le lien avec les familles'],b:['Résidents d’établissements','Enfants et adolescents','Aidants'],c:['Établissements médico-sociaux','Clubs inclusifs','Collectivités']}
+  ];
+  var tabs=$('#tabs'), panel=$('#panel');
+  M.forEach(function(m,i){
+    var t=document.createElement('button'); t.type='button'; t.className='tab'; t.setAttribute('role','tab'); t.id='tab-'+m.k;
+    t.innerHTML='<span class="n">'+(i+1)+'</span><span><b>'+esc(m.t)+'</b><small>'+esc(m.s)+'</small></span>';
+    t.addEventListener('click',function(){show(i)});
+    tabs.appendChild(t);
+  });
+  function li(a){return a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')}
+  function show(i){
+    var m=M[i];
+    $$('.tab').forEach(function(t,j){t.setAttribute('aria-selected',j===i)});
+    panel.setAttribute('aria-labelledby','tab-'+m.k);
+    panel.style.animation='none'; void panel.offsetWidth; panel.style.animation='';
+    panel.innerHTML='<h3>'+esc(m.t)+'</h3><p>'+esc(m.d)+'</p><div class="cols"><div><h4>Au quotidien</h4><ul>'+li(m.a)+'</ul></div><div><h4>Avec qui</h4><ul>'+li(m.b)+'</ul></div><div><h4>Où travailler</h4><ul>'+li(m.c)+'</ul></div></div>';
+  }
+  show(0);
+
+  /* Quiz */
+  var Q=[
+    {q:'Ce qui te plairait le plus :',o:[['Animer un groupe en mouvement',0],['Expliquer et sensibiliser le public',1],['Accompagner un patient pas à pas',2],['Monter des projets avec des partenaires',3]]},
+    {q:'Ton cadre de travail idéal :',o:[['Un gymnase ou une salle de sport',0],['Les écoles et les collectivités',1],['Un hôpital ou un centre de soins',2],['Une association ou un établissement',3]]},
+    {q:'Ta plus grande qualité :',o:[['L’énergie',0],['La pédagogie',1],['La patience',2],['L’organisation',3]]}
+  ];
+  var qi=0, sc=[0,0,0,0], qb=$('#qbox');
+  function ask(){
+    var q=Q[qi];
+    qb.innerHTML='<div class="qtop"><span>Question '+(qi+1)+'/'+Q.length+'</span><div class="bar"><i style="width:'+(qi/Q.length*100)+'%"></i></div></div><h3>'+esc(q.q)+'</h3><div class="opts"></div>';
+    var box=$('.opts',qb);
+    q.o.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o[0];b.addEventListener('click',function(){sc[o[1]]++;qi++;if(qi<Q.length)ask();else done()});box.appendChild(b)});
+    requestAnimationFrame(function(){var i=$('.bar i',qb);if(i)i.style.width=((qi+1)/Q.length*100)+'%'});
+  }
+  function done(){
+    var best=0; sc.forEach(function(v,i){if(v>sc[best])best=i});
+    var m=M[best];
+    qb.innerHTML='<div class="res"><span class="tag">Ton univers</span><h3>'+esc(m.t)+'</h3><p>'+esc(m.d)+' Passe voir ces stands pendant la journée.</p><div class="row2"><button class="btn" id="seeM" type="button">Découvrir ce métier</button><button class="btn ghost" id="again" type="button" style="color:var(--teal)">Refaire le quiz</button></div></div>';
+    $('#seeM').addEventListener('click',function(){show(best);$('#metiers').scrollIntoView({behavior:'smooth'})});
+    $('#again').addEventListener('click',function(){qi=0;sc=[0,0,0,0];ask()});
+  }
+  ask();
+
+  /* Programme à composer + agenda */
+  var S={m:[7,10,'Rencontrer'],e:[10,12,'Échanger'],x:[12,14,'Expérimenter']}, chosen={};
+  var sel=$('#moment');
+  function refresh(){
+    var ids=Object.keys(chosen).filter(function(k){return chosen[k]}), t=$('#mineT'), s=$('#mineS'), btn=$('#ics');
+    $$('.mom').forEach(function(c){var on=!!chosen[c.dataset.id];c.classList.toggle('on',on);var b=$('button',c);b.setAttribute('aria-pressed',on);b.textContent=on?'Retirer de ma journée':'Ajouter à ma journée'});
+    if(!ids.length){t.textContent='Ma journée : aucun moment choisi';s.textContent='Sélectionne un ou plusieurs moments ci-dessus.';btn.disabled=true;sel.selectedIndex=0;return}
+    t.textContent='Ma journée : '+ids.map(function(k){return S[k][2]}).join(' + ');
+    s.textContent=ids.length===3?'Toute la journée, de 9 h à 16 h.':'Le 20 avril 2027 au Peyrou, Montpellier.';
+    btn.disabled=false;
+    sel.selectedIndex=ids.length>1?0:({m:1,e:2,x:3})[ids[0]];
+  }
+  $$('.mom').forEach(function(c){$('button',c).addEventListener('click',function(){chosen[c.dataset.id]=!chosen[c.dataset.id];refresh()})});
+  function pad(n){return (n<10?'0':'')+n}
+  function makeICS(){
+    var ids=Object.keys(chosen).filter(function(k){return chosen[k]});
+    var a=Math.min.apply(null,ids.map(function(k){return S[k][0]})), z=Math.max.apply(null,ids.map(function(k){return S[k][1]}));
+    var l=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Journee des metiers PESAP//FR','BEGIN:VEVENT','UID:jdm-pesap-20270420-'+a+'@pesap','DTSTAMP:20261204T000000Z',
+      'DTSTART:20270420T'+pad(a)+'0000Z','DTEND:20270420T'+pad(z)+'0000Z','SUMMARY:Journée des métiers PESAP','LOCATION:Promenade du Peyrou\\, Montpellier','DESCRIPTION:Journée gratuite : '+ids.map(function(k){return S[k][2]}).join(' + ')+'.','END:VEVENT','END:VCALENDAR'];
+    return l.join('\r\n');
+  }
+  $('#ics').addEventListener('click',function(){
+    try{
+      var u=URL.createObjectURL(new Blob([makeICS()],{type:'text/calendar'})), a=document.createElement('a');
+      a.href=u;a.download='journee-des-metiers-pesap.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);
+    }catch(e){}
+  });
+
+  /* Formulaire */
+  var f=$('#form'), r=$('#recap');
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var ok=['nom','prenom','mail'].every(function(i){var v=document.getElementById(i);var g=v.value.trim()&&(i!=='mail'||/.+@.+\..+/.test(v.value));v.style.borderColor=g?'':'#d33';return g});
-    if(!ok){r.style.display='block';r.innerHTML='<p>Complétez votre nom, prénom et une adresse e-mail valide.</p>';return}
+    var ok=['nom','prenom','mail'].every(function(i){var v=document.getElementById(i);var g=v.value.trim()&&(i!=='mail'||/.+@.+\..+/.test(v.value));v.classList.toggle('bad',!g);return g});
     r.style.display='block';
-    r.innerHTML='<h3>Merci, '+document.getElementById('prenom').value.trim().replace(/[<>&]/g,'')+'</h3><p>Récapitulatif : '+document.getElementById('profil').value+', '+document.getElementById('moment').value.toLowerCase()+', le 20 avril 2027.</p><p><small>Version de démonstration : l’envoi se branche sur le formulaire d’inscription de l’équipe.</small></p>';
+    if(!ok){r.innerHTML='<p>Complétez votre nom, prénom et une adresse e-mail valide.</p>';return}
+    r.innerHTML='<h3>Merci, '+esc(document.getElementById('prenom').value.trim())+'</h3><p>Récapitulatif : '+esc($('#profil').value)+', '+esc(sel.value.toLowerCase())+', le 20 avril 2027.</p><p><small>Version de démonstration : l’envoi se branche sur le formulaire d’inscription de l’équipe.</small></p>';
+  });
+
+  /* Recherche FAQ */
+  var qs=$('#q'), ds=$$('#faq details'), none=$('#none');
+  qs.addEventListener('input',function(){
+    var v=qs.value.trim().toLowerCase(), c=0;
+    ds.forEach(function(d){var m=!v||d.textContent.toLowerCase().indexOf(v)>-1;d.style.display=m?'':'none';if(m)c++;if(v&&m)d.open=true});
+    none.style.display=c?'none':'block';
   });
 })();
 </script>
