@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Journée des métiers PESAP</title>
 <meta name="description" content="Journée des métiers du Master PESAP, Université de Montpellier. 20 avril 2027, 9 h à 16 h, Promenade du Peyrou. Gratuit.">
+<meta name="theme-color" content="#1546c8">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Journée des métiers PESAP · 20 avril 2027"><meta property="og:description" content="Rencontrez des professionnels de la santé et de l'activité physique adaptée. Gratuit, Promenade du Peyrou, Montpellier.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231546c8'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -24,10 +28,13 @@ a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:12px;top:-60px;background:#fff;color:var(--ink);padding:10px 14px;border-radius:8px;z-index:50;font-weight:700}
+.skip:focus{top:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip" href="#metiers">Aller au contenu</a>
 
 <style>
 .nav{position:sticky;top:0;z-index:30;background:var(--hero);color:var(--on-hero);border-bottom:1px solid #ffffff1a}
@@ -210,6 +217,9 @@ section.s{padding:84px 0}
 .hsticky .head h2{font-size:clamp(28px,4vw,46px)}
 .htrack{display:flex;gap:22px;will-change:transform}
 .hcard{flex:none;width:min(84vw,480px);background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 26px;display:flex;flex-direction:column;gap:6px}
+.hcard{position:relative;transform-origin:50% 50%;transition:box-shadow .3s,border-color .3s}
+.hcard.act{border-color:var(--teal);box-shadow:0 18px 40px #1d4ed82e}
+.hcard .pic{position:absolute;right:24px;top:22px;width:46px;height:46px;stroke:var(--teal);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .hn{font:800 40px/1 var(--f-display);color:var(--soft)}
 .hcard h3{font-size:clamp(24px,3vw,32px)}
 .hcard .hs{color:var(--teal);font-weight:700;margin:0}
@@ -439,6 +449,8 @@ details p{margin:12px 0 0;color:var(--mute);animation:swap .3s both}
 footer{background:var(--hero);color:var(--on-hero);padding:36px 0;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{opacity:.85;text-decoration:none;margin-right:14px}
+.share{background:#ffffff1f;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700;margin-top:10px}
+.share:hover{background:#ffffff33}
 .top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 20px #1d4ed84d;opacity:0;pointer-events:none;transform:translateY(10px);transition:all .25s;z-index:25}
 .top.show{opacity:1;pointer-events:auto;transform:none}
 </style>
@@ -452,7 +464,7 @@ footer a{opacity:.85;text-decoration:none;margin-right:14px}
 <footer>
   <div class="wrap">
     <div><strong>Journée des métiers</strong> · Promouvoir la santé, découvrir les métiers</div>
-    <div><a href="#metiers">Les métiers</a><a href="#programme">Programme</a><a href="#infos">Infos pratiques</a><a href="#inscription">Inscription</a></div>
+    <div><a href="#metiers">Les métiers</a><a href="#programme">Programme</a><a href="#infos">Infos pratiques</a><a href="#inscription">Inscription</a><br><button class="share" id="share" type="button">Copier le lien du site</button></div>
   </div>
 </footer>
 <button class="top" id="top" type="button" aria-label="Revenir en haut">↑</button>
@@ -490,10 +502,11 @@ footer a{opacity:.85;text-decoration:none;margin-right:14px}
     {k:'soin',t:'Soin et rééducation',s:'Accompagner le retour à l’autonomie',d:'Aux côtés des équipes médicales, ces professionnels aident les patients à retrouver leurs capacités après une maladie, un accident ou une opération.',a:['Participer au projet de soins','Proposer des exercices adaptés','Travailler avec médecins et kinés','Informer et rassurer le patient'],b:['Patients en convalescence','Familles et proches','Équipes soignantes'],c:['Centres de rééducation','Hôpitaux','Cabinets et réseaux']},
     {k:'medsoc',t:'Médico-social et sport santé',s:'Rendre le mouvement accessible à tous',d:'Dans les établissements et les associations, on organise des activités qui favorisent le bien-être, le lien social et l’inclusion.',a:['Coordonner des activités régulières','Former et encadrer des équipes','Chercher des financements','Faire le lien avec les familles'],b:['Résidents d’établissements','Enfants et adolescents','Aidants'],c:['Établissements médico-sociaux','Clubs inclusifs','Collectivités']}
   ];
+  var PIC=['<circle cx="30" cy="9" r="4"/><path d="M26 18l-6 8 6 5-2 11M20 26l-8 2M26 18l8 6 6-2"/>','<path d="M24 41S8 31 8 20a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 11-16 21-16 21z"/>','<path d="M20 8h8v12h12v8H28v12h-8V28H8v-8h12z"/>','<circle cx="24" cy="12" r="5"/><circle cx="10" cy="36" r="5"/><circle cx="38" cy="36" r="5"/><path d="M21 17l-8 15M27 17l8 15M15 36h18"/>'];
   var track=$('#htrack');
   M.forEach(function(m,i){
     var c=document.createElement('article'); c.className='hcard';
-    c.innerHTML='<span class="hn">0'+(i+1)+'</span><h3>'+esc(m.t)+'</h3><p class="hs">'+esc(m.s)+'</p><p>'+esc(m.d)+'</p><h4>Au quotidien</h4><ul>'+li(m.a)+'</ul><h4>Où travailler</h4><ul>'+li(m.c)+'</ul>';
+    c.innerHTML='<svg class="pic" viewBox="0 0 48 48" aria-hidden="true">'+PIC[i]+'</svg><span class="hn">0'+(i+1)+'</span><h3>'+esc(m.t)+'</h3><p class="hs">'+esc(m.s)+'</p><p>'+esc(m.d)+'</p><h4>Au quotidien</h4><ul>'+li(m.a)+'</ul><h4>Où travailler</h4><ul>'+li(m.c)+'</ul>';
     track.appendChild(c);
   });
   function li(a){return a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')}
@@ -532,7 +545,9 @@ footer a{opacity:.85;text-decoration:none;margin-right:14px}
       hand.style.transform='rotate('+(((t%12)/12)*360)+'deg)';
       arc.style.strokeDashoffset=578*(1-q);
     }
-    if(hdist>0){var hp=sp(hsSec); htr.style.transform='translateX('+(-hp*hdist)+'px)'; hbar.style.width=(hp*100)+'%'}
+    if(hdist>0){var hp=sp(hsSec); htr.style.transform='translateX('+(-hp*hdist)+'px)'; hbar.style.width=(hp*100)+'%';
+      var best=0,bd=1e9; $$('.hcard').forEach(function(c,i){var r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-innerWidth/2);if(d<bd){bd=d;best=i}});
+      $$('.hcard').forEach(function(c,i){c.classList.toggle('act',i===best);c.style.transform='scale('+(i===best?1:.95)+')'})}
   }
   var raf=0; addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;frame()})},{passive:true});
   setFlat(); frame();
@@ -610,6 +625,11 @@ footer a{opacity:.85;text-decoration:none;margin-right:14px}
     if(!ok){r.innerHTML='<p>Complétez votre nom, prénom et une adresse e-mail valide.</p>';return}
     r.innerHTML='<h3>Merci, '+esc(document.getElementById('prenom').value.trim())+'</h3><p>Récapitulatif : '+esc($('#profil').value)+', '+esc(sel.value.toLowerCase())+', le 20 avril 2027.</p><p><small>Version de démonstration : l’envoi se branche sur le formulaire d’inscription de l’équipe.</small></p>';
   });
+
+  /* Copier le lien */
+  $('#share').addEventListener('click',function(){var b=this,u=location.href.split('#')[0];
+    function ok(){b.textContent='Lien copié';setTimeout(function(){b.textContent='Copier le lien du site'},2000)}
+    try{navigator.clipboard.writeText(u).then(ok,function(){b.textContent=u})}catch(e){b.textContent=u}});
 
   /* Recherche FAQ */
   var qs=$('#q'), ds=$$('#faq details'), none=$('#none');
